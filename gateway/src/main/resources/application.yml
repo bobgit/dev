@@ -1,0 +1,59 @@
+server:
+  port: 9999
+
+spring:
+  application:
+    name: simple-gateway
+
+  cloud:
+    gateway:
+      # ✅ 新位置：路由配置
+      server:
+        webflux:
+          routes:
+#            - id: admin
+#            # 路由1：用户服务
+#            - id: admin
+#              uri: http://localhost:8081
+#              predicates:
+#                - Path=/api/users/**
+#              filters:
+#                - StripPrefix=1   # 去掉 /api 前缀
+#
+#            # 路由2：订单服务
+#            - id: order-service
+#              uri: http://localhost:8082
+#              predicates:
+#                - Path=/api/orders/**
+#              filters:
+#                - StripPrefix=1
+#
+#          # ✅ 新位置：跨域配置
+#          globalcors:
+#            cors-configurations:
+#              '[/**]':
+#                allowed-origins:
+#                  - "http://localhost:3000"
+#                  - "http://localhost:8080"
+#                allowed-methods:
+#                  - GET
+#                  - POST
+#                  - PUT
+#                  - DELETE
+#                  - OPTIONS
+#                allowed-headers: "*"
+#                allow-credentials: true
+
+# Actuator 配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      # ❌ 旧写法已失效
+      # enabled: true
+      #
+      # ✅ 新写法：控制访问级别（read 表示可查看路由等只读信息）
+      access: READ_ONLY
