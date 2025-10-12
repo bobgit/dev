@@ -6,7 +6,7 @@ import request from './utils/request'
 const message = ref('')
 const fetchData = async()=>{
   try {
-    const data = await request.get('/auth/api/hello')
+    const data = await request.get('/api/hello')
     console.log('data='+data)
     message.value = data.message
   } catch (error) {
@@ -17,6 +17,16 @@ const fetchData = async()=>{
 </script>
 
 <template>
+  <div class="app1">
+<!-- 导航栏（可选） -->
+    <nav>
+      <RouterLink to="/">首页0</RouterLink> <br/>
+      <router-link to="/">首页</router-link><br/>
+      <router-link to="/about">关于页</router-link>
+<!-- 路由出口：匹配的组件会在这里渲染 -->      
+      <router-view />
+    </nav>
+  </div>
 
   <div class="app">
     <el-button type="primary" @click="fetchData">请点击请求后端</el-button>
@@ -55,4 +65,22 @@ const fetchData = async()=>{
   text-align: center;
 }
 
+
+.app1 {
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  padding: 20px;
+}
+nav {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #007bff;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
 </style>
