@@ -37,16 +37,18 @@ const handleLogout = () => {
 const fetchData = async () => { 
   try {
     console.log('点击进入请求后端接口测试')
+        // 
     // const res = await fetch('http://localhost:8899/api/user/info?name=张三&age=25', {
-    const res = await request.get('/api/user/info?name=张三&age=25', {
+    // const res = await request.get('http://localhost:8899/api/user/info?name=张三&age=25', {//TypeError: res.json is not a function\n    at fetchData (http://localhost:5173/src/views/AboutView.vue?t=1760352185404:26:34)
+    const res = await fetch('/api/user/info?name=张三&age=25', {    
       headers: {
         'X-User-Id': userStore.user?.username || 'unknown',
         'Authorization': `Bearer ${userStore.token}`
       }
     })
-    const data = await res.json()
-    response.value = data.message
-    console.log("data:"+JSON.stringify(data) )
+    const result = await res.json()
+    response.value = result.data.message
+    console.log("result:"+JSON.stringify(result) )
   } catch (err) {
     debugger;
     console.log("err:"+err )

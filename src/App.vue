@@ -9,9 +9,9 @@ import request from './utils/request'
 const message = ref('')
 const fetchData = async()=>{
   try {
-    const data = await request.get('/api/hello')
-    console.log('data='+data)
-    message.value = data.message
+    const result = await request.get('/api/user/hello')
+    console.log('data='+ JSON.stringify(result))
+    message.value = result.msg+'    ' + result.data;
   } catch (error) {
     message.value = '请求失败'
   }

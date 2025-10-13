@@ -36,9 +36,9 @@ export const useUserStore = defineStore('user', {
         console.log("目前登录的返回结果data.message："+JSON.stringify(data.message)+'-----'+data.message)
         throw new Error(data.message || '登录失败')
       } 
-      this.token = data.token
-      this.user = data.user
-      localStorage.setItem('token', data.token) // 持久化
+      this.token = data.data.token
+      this.user = data.data.user
+      localStorage.setItem('token', data.data.token) // 持久化
     },
 
     logout() {
