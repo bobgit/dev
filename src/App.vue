@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// import { useUserStore } from '@/store/user'
+import { useUserStore } from './store/user'
+import { ElMessage } from 'element-plus'
 import HelloWorld from './components/HelloWorld.vue'
 
 import {ref} from 'vue'
@@ -14,6 +17,15 @@ const fetchData = async()=>{
   }
 }
 
+
+
+const userStore = useUserStore()
+
+const handleLogout = () => {
+  userStore.logout()
+  ElMessage.success('已退出')
+}
+
 </script>
 
 <template>
@@ -23,11 +35,25 @@ const fetchData = async()=>{
       <RouterLink to="/">首页0</RouterLink> <br/>
       <router-link to="/">首页</router-link><br/>
       <router-link to="/about">关于页</router-link>
+      <router-link to="/user/profile">个人中心</router-link>
+
+ <!-- 🔴 如果已登录，显示退出按钮 -->
+      <el-button 
+        v-if="userStore.isLoggedIn" 
+        size="small" 
+        type="danger" 
+        @click="handleLogout"
+        style="margin-left: 20px"
+      >
+        退出
+      </el-button>
+
+    </nav>
 <!-- 路由出口：匹配的组件会在这里渲染 -->      
       <router-view />
-    </nav>
   </div>
-
+  <hr />
+  <hr />
   <div class="app">
     <el-button type="primary" @click="fetchData">请点击请求后端</el-button>
     <p>后端返回的结果为:{{ message }}</p>
