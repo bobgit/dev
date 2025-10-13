@@ -30,12 +30,16 @@ export const useUserStore = defineStore('user', {
       })
 
       const data = await res.json()
-      if (res.ok){
+      // debugger;
+      if(res.ok){
         console.log("等待一个 Promise 完成，目前登录的返回结果DATA："+JSON.stringify(data))
-      }else{
-        console.log("目前登录的返回结果data.message："+JSON.stringify(data.message)+'-----'+data.message)
-        throw new Error(data.message || '登录失败')
-      } 
+      }else {
+        throw new Error(data.msg || '登录失败')
+      }
+      if (data.code==500){
+        console.log("目前登录的返回结果data.msg:"+data.msg)
+        throw new Error(data.msg || '登录失败')
+      }
       this.token = data.data.token
       this.user = data.data.user
       localStorage.setItem('token', data.data.token) // 持久化
