@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "gen:api": "openapi --input http://localhost:8899/v3/api-docs --output src/api --client axios"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
@@ -20,6 +21,7 @@
     "@types/node": "^24.6.0",
     "@vitejs/plugin-vue": "^6.0.1",
     "@vue/tsconfig": "^0.8.1",
+    "openapi-typescript-codegen": "^0.29.0",
     "sass": "^1.93.2",
     "typescript": "~5.9.3",
     "unplugin-auto-import": "^20.2.0",
